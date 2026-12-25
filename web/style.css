@@ -65,3 +65,4 @@ footer{padding:22px var(--pad) 40px;color:var(--soft);font-size:16px}
 #table{table-layout:fixed;min-width:900px}#table th:first-child{width:118px}
 #version{display:grid;grid-template-columns:repeat(2,max-content);gap:0 34px}#version legend{float:none;padding:0 0 4px}
 @media (max-width:860px){#version{grid-template-columns:1fr}}
+@media (max-width:480px){select{font-size:clamp(15.5px,4.35vw,17px);padding:10px 5px}nav{gap:4px 14px;font-size:15px}}
