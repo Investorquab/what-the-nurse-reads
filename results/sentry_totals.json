@@ -1,0 +1,32 @@
+{
+  "v1-b": {
+    "model_calls": 1320,
+    "model_seconds": 1933.6,
+    "tokens": 282683,
+    "cost_usd": 0.021845
+  },
+  "v1-strong-b": {
+    "model_calls": 1314,
+    "model_seconds": 2885.8,
+    "tokens": 729044,
+    "cost_usd": 0.144238
+  },
+  "v2-b": {
+    "model_calls": 1320,
+    "model_seconds": 1928.0,
+    "tokens": 282602,
+    "cost_usd": 0.021837
+  },
+  "v3-b": {
+    "model_calls": 1980,
+    "model_seconds": 2950.9,
+    "tokens": 342984,
+    "cost_usd": 0.026579
+  },
+  "v4-b": {
+    "model_calls": 1440,
+    "model_seconds": 2014.1,
+    "tokens": 244347,
+    "cost_usd": 0.018845
+  }
+}
