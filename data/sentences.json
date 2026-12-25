@@ -1,0 +1,209 @@
+{
+  "source": "TICO-19 (tico-19.github.io), medical sentences from Carnegie Mellon University, field \"license\": \"public\"",
+  "sentences": [
+    {
+      "id": "cough",
+      "tico19_id": "CMU_1:14",
+      "said": {
+        "en": "and i have a cough too",
+        "es": "y también tengo tos",
+        "ar": "وأعاني من السعال أيضًا",
+        "hi": "और मुझे खांसी भी है",
+        "id": "dan saya juga batuk",
+        "sw": "na nina kikohozi pia",
+        "ha": "kuma ina da tari ma",
+        "so": "waxaan leeyahay qufac sidoo kale",
+        "am": "እና ሳልም አለኝ",
+        "ti": "ስኣልውን ኣለኒ",
+        "ta": "மேலும், எனக்கு இருமலும் உள்ளது"
+      }
+    },
+    {
+      "id": "bad-chest-pain",
+      "tico19_id": "CMU_1:16",
+      "said": {
+        "en": "and i'm really having some bad chest pain today",
+        "es": "y hoy realmente tengo un dolor de pecho bastante fuerte",
+        "ar": "وأعاني من بعض آلام الصدر الشديدة اليوم",
+        "hi": "और आज मेरी छाती में वाकई बुरा दर्द हो रहा है",
+        "id": "dan saya merasakan nyeri dada berat hari ini",
+        "sw": "na nina maumivu mabaya sana ya kifua leo",
+        "ha": "kuma ina fama da mummunan ciwon kirji a yau",
+        "so": "runtiina maanta waxaan leeyahay xoogaa feera xanuun ba'an",
+        "am": "እና ዛሬ የእውነት መጥፎ የሆነ የደረት ህመም እያጋጠመኝ ነው",
+        "ti": "ሎሚ ብጣእሚ ሃያል ናይ ደረት ቃንዛ ኣለኒ",
+        "ta": "மேலும், எனக்கு இன்று கொஞ்சம் மோசமாகவே மார்பு வலி உள்ளது"
+      }
+    },
+    {
+      "id": "maybe-fever",
+      "tico19_id": "CMU_1:19",
+      "said": {
+        "en": "and i think i have a little bit of a fever",
+        "es": "y creo que tengo un poco de fiebre",
+        "ar": "وأعتقد أن لدي قدرًا بسيطًا من الحمى",
+        "hi": "और मुझे लगता है कि मुझे थोड़ा बुखार है",
+        "id": "dan saya rasa saya juga sedikit demam",
+        "sw": "na ninafikiri nina joto mwilini kiasi",
+        "ha": "kuma ina tsammanin ina da zazzabi kaɗan",
+        "so": "waxaan u malaynayaa in aan leeyahay wax yar oo qandha ah",
+        "am": "እና ትንሽ ትኩሳት እንዳለብኝ ይሰማኛል",
+        "ti": "እሞ ይመስለኒ ንእሽተይ ትኩሳት ኣለኒ",
+        "ta": "மேலும், எனக்கு மிதமான காய்ச்சல் இருப்பதாக நான் நினைக்கிறேன்"
+      }
+    },
+    {
+      "id": "breathing",
+      "tico19_id": "CMU_1:43",
+      "said": {
+        "en": "but i have difficulty breathing",
+        "es": "pero tengo dificultad para respirar",
+        "ar": "لكن أعاني من صعوبة في التنفس",
+        "hi": "लेकिन मुझे साँस लेने में कठिनाई होती है",
+        "id": "dan saya merasa kesulitan bernapas",
+        "sw": "lakini ni ugumu wa kupumua",
+        "ha": "amma ina da wahalar numfashi",
+        "so": "lakiin waxaan dhibaato ku qabaa neefshadada",
+        "am": "ነገር ግን የመተንፈስ ችግር አለብኝ",
+        "ti": "ናይ ምትንፋስ ጸገም ግና ኣለኒ",
+        "ta": "ஆனால் எனக்கு மூச்சு விட சிரமமாக உள்ளது"
+      }
+    },
+    {
+      "id": "not-high-blood-pressure",
+      "tico19_id": "CMU_1:67",
+      "said": {
+        "en": "i don't think i have high blood pressure",
+        "es": "no creo tener presión arterial alta",
+        "ar": "لا أعتقد أني أعاني من ارتفاع ضغط الدم",
+        "hi": "मुझे नहीं लगता कि मेरा रक्तचाप उच्च है",
+        "id": "saya rasa saya tidak menderita tekanan darah tinggi",
+        "sw": "sidhani kwamba nina shinikizo la damu",
+        "ha": "bana tunanin ina da hawan jini",
+        "so": "uma malaynayo in aan qabo dhiig kar",
+        "am": "ከፍተኛ የደም ግፊት እንዳለብኝ አላስብም",
+        "ti": "ደም ብዝሃት ዘለኒ ኣይመስልኒን",
+        "ta": "எனக்கு உயர் இரத்த அழுத்தம் இருப்பதாக எனக்குத் தோன்றவில்லை"
+      }
+    },
+    {
+      "id": "pain-front-of-chest",
+      "tico19_id": "CMU_1:68",
+      "said": {
+        "en": "i feel a pain in the chest here in the front part of the chest",
+        "es": "siento dolor de pecho aquí, en la parte de adelante del pecho",
+        "ar": "أشعر بألم في الصدر هنا في الجزء الأمامي من الصدر",
+        "hi": "मुझे यहाँ छाती के सामने के भाग में दर्द महसूस होता है",
+        "id": "saya merasa nyeri di dada sebelah sini, di bagian depan dada",
+        "sw": "ninahisi maumivu kifuani katika sehemu ya mbele ya kifua",
+        "ha": "Ina jin zafi a kirji a nan a gaban sashin kirjina",
+        "so": "xanuun ayaan ka dareemaa laabta halkan qaybta hore ee laabta",
+        "am": "ደረቴ ላይ ህመም ይሰማኛል እዚህ የፊት ለፊተኛው ደረቴ ላይ",
+        "ti": "ኣብ ደረተይ ኣብ'ዚ ኣብ ቅድሚት ቃንዛ ይስመዓኒ ኣሎ",
+        "ta": "என் மார்பினி இந்தப் பகுதியில், மார்பின் முன்புறத்தில் வலியை உணருகிறேன்"
+      }
+    },
+    {
+      "id": "fever-yesterday",
+      "tico19_id": "CMU_1:74",
+      "said": {
+        "en": "i had a fever yesterday",
+        "es": "tuve fiebre ayer",
+        "ar": "عانيت من الحمى أمس",
+        "hi": "मुझे कल बुखार हुआ था",
+        "id": "saya demam kemarin",
+        "sw": "nilikuwa na homa jana",
+        "ha": "Na kamu da zazzabi Jiya",
+        "so": "qandho ayaan lahaa shalay",
+        "am": "ትናንት ትኩሳት ነበረኝ",
+        "ti": "ትማሊ ትኩሳት ኔሩኒ",
+        "ta": "எனக்கு நேற்று காய்ச்சல் இருந்தது"
+      }
+    },
+    {
+      "id": "sharp-chest-pain",
+      "tico19_id": "CMU_1:76",
+      "said": {
+        "en": "i have a sharp pain here in the chest",
+        "es": "tengo un dolor agudo aquí, en el pecho",
+        "ar": "أعاني من ألم حاد هنا في الصدر",
+        "hi": "मुझे यहाँ छाती में तेज दर्द है",
+        "id": "saya merasa nyeri menusuk di sini, di dada",
+        "sw": "nina maumivu makali hapa kwenye kifua",
+        "ha": "ina da ciwo sosai a kirji na",
+        "so": "waxaan nabar ku leeyahay halkan laabta ah",
+        "am": "የጠነከረ ህመም እዚህ ደረቴ ላይ አለብኝ",
+        "ti": "ዚወግእ ቃንዛ አለኒ ኣብ ደረተይ",
+        "ta": "என் இதயத்தில் இங்கே சுருக்கென்ற வலி உள்ளது"
+      }
+    },
+    {
+      "id": "headache-and-fever",
+      "tico19_id": "CMU_1:82",
+      "said": {
+        "en": "i'm just having some headaches and some fever today",
+        "es": "hoy solo tengo un poco de dolor de cabeza y algo de fiebre",
+        "ar": "لا أعاني إلا من بعض الصداع والحمى اليوم",
+        "hi": "मुझे आज थोड़ा सिरदर्द और थोड़ा बुखार है",
+        "id": "saya hanya merasa sedikit sakit kepala dan demam hari ini",
+        "sw": "leo ninaumwa na kichwa na joto mwilini",
+        "ha": "Ina samun ciwon kai da zazzabi a yau",
+        "so": "waxaan leeyahay xoggaa yar oo madax xanuun ah iyo xoggaa qandha ah maanta",
+        "am": "ዛሬ የተወሰኑ ራስ ምታቶች እና ትኩሳት አለኝ",
+        "ti": "ሎሚ ንእሽትይ ትኩሳትን ናይ ርእሲ ህማምን እዩ ዘለኒ",
+        "ta": "எனக்கு இன்று தலை வலியும் காய்ச்சலும் ஏற்பட்டு உள்ளது"
+      }
+    },
+    {
+      "id": "pain-in-chest",
+      "tico19_id": "CMU_1:97",
+      "said": {
+        "en": "i've got pain in my chest",
+        "es": "siento dolor en el pecho",
+        "ar": "شعرت بألم في صدري",
+        "hi": "मेरी छाती में दर्द है",
+        "id": "saya mengalami nyeri di dada saya",
+        "sw": "nina maumivu ya kifua",
+        "ha": "ina da ciwo a kirji na",
+        "so": "waxaan xanuun ku lahaa laabtayda",
+        "am": "ደረቴ ውስጥ ህመም አለኝ",
+        "ti": "ኣብ ደረተይ ቃንዛ ይስመዓኒ ኣሎ",
+        "ta": "என் மார்பில் வலி ஏற்பட்டுள்ளது"
+      }
+    },
+    {
+      "id": "sister",
+      "tico19_id": "CMU_1:105",
+      "said": {
+        "en": "my sister has similar symptoms",
+        "es": "mi hermana tiene síntomas similares",
+        "ar": "تعاني أختي من أعراض مماثلة",
+        "hi": "मेरी बहन में भी समान लक्षण हैं",
+        "id": "saudara perempuan saya memiliki gejala serupa",
+        "sw": "dadangu ana dalili sawa na hizo",
+        "ha": "yar’uwata nada irin alamomin cutar",
+        "so": "walaashay waxay qabtaa calaamadahan oo kale",
+        "am": "እህቴ ተመሳሳይ ምልክቶች አሏት",
+        "ti": "ሀፍተይ ተመሳሳሊ ምልክታት ኣለዉዋ",
+        "ta": "என் சகோதரிக்கு இதே போன்ற அறிகுறிகள் உள்ளன"
+      }
+    },
+    {
+      "id": "occasional-chest-pain",
+      "tico19_id": "CMU_1:110",
+      "said": {
+        "en": "occasionally i have some chest pain",
+        "es": "en ocasiones, tengo un poco de dolor de pecho",
+        "ar": "أعاني من ألم بالصدر بين حين وآخر",
+        "hi": "कभी-कभी मुझे छाती में हल्का दर्द होता है",
+        "id": "terkadang saya merasa nyeri dada",
+        "sw": "wakati fulani huwa nina maumivu fulani ya kifua",
+        "ha": "ina fama da ciwon kirji wasu lokuta",
+        "so": "mar mar ka qaar waxaan leeyahay xoggaa feedha xanuun ah",
+        "am": "አንዳንዴ የተወሰነ የደረት ህመም አለኝ",
+        "ti": "ሓሓሊፉ ንእሽተይ ናይ ደረት ቃንዛ ኣለኒ",
+        "ta": "அவ்வப்போது எனக்கு சிறிது மார்பு வலி ஏற்படும்"
+      }
+    }
+  ]
+}

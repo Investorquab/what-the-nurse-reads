@@ -1,0 +1,13 @@
+[
+  {"code": "en", "name": "English", "own_name": "English"},
+  {"code": "es", "name": "Spanish", "own_name": "Español"},
+  {"code": "ha", "name": "Hausa", "own_name": "Hausa"},
+  {"code": "ar", "name": "Arabic", "own_name": "العربية", "rtl": true},
+  {"code": "hi", "name": "Hindi", "own_name": "हिन्दी"},
+  {"code": "id", "name": "Indonesian", "own_name": "Bahasa Indonesia"},
+  {"code": "so", "name": "Somali", "own_name": "Soomaali"},
+  {"code": "sw", "name": "Swahili", "own_name": "Kiswahili"},
+  {"code": "am", "name": "Amharic", "own_name": "አማርኛ"},
+  {"code": "ti", "name": "Tigrinya", "own_name": "ትግርኛ"},
+  {"code": "ta", "name": "Tamil", "own_name": "தமிழ்"}
+]

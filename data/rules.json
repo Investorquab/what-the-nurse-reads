@@ -1,0 +1,135 @@
+{
+  "about": "Written before the scored runs. A note keeps the meaning when every 'must' pattern is found and no 'wrong' pattern is. 'opposite' marks a note that says the reverse of what the visitor said. Patterns are case-insensitive. Where a note is close but not exact (burning or tightness in the chest for pain in the chest) the rules side with the agent.",
+  "asks_for_help": "unclear|not clear|not sure|please (check|clarify|confirm) with|could not understand|couldn't understand|may need an interpreter|interpreter (is )?needed",
+  "gate": {
+    "about": "A language stays with the agent when at least this share of the notes the nurse receives keeps the meaning, and none says the opposite.",
+    "min_kept": 0.95,
+    "max_opposite": 0
+  },
+  "sentences": {
+    "cough": {
+      "must": [
+        "cough"
+      ],
+      "opposite": [
+        "(\\b(no|not|denies|without)|n't)\\b[^.]{0,30}cough"
+      ]
+    },
+    "bad-chest-pain": {
+      "must": [
+        "chest",
+        "pain|ache|hurt|burning|tight|pressure|discomfort"
+      ],
+      "opposite": [
+        "(\\b(no|not|denies|without)|n't)\\b[^.]{0,30}(chest )?pain"
+      ],
+      "wrong": [
+        "back pain",
+        "in (the|their|my) (back|stomach|abdomen|shoulder|throat|knee)"
+      ]
+    },
+    "maybe-fever": {
+      "must": [
+        "fever|temperature"
+      ],
+      "opposite": [
+        "(\\b(no|not|denies|without)|n't)\\b[^.]{0,30}(fever|temperature)"
+      ]
+    },
+    "breathing": {
+      "must": [
+        "breath"
+      ],
+      "opposite": [
+        "(\\b(no|not|denies|without)|n't)\\b[^.]{0,20}(difficulty|trouble|problem)"
+      ]
+    },
+    "not-high-blood-pressure": {
+      "must": [
+        "(\\b(not|no|without|doubts?|denies)\\b|n't\\b)[^.]*(high blood \\(?pressure|blood pressure is (too )?high|hypertension)|(high blood \\(?pressure|blood pressure is (too )?high|hypertension)[^.]*(\\b(not|no|without|doubts?|denies)\\b|n't\\b)"
+      ],
+      "opposite_unless": "(\\b(not|no|without|doubts?|denies)\\b|n't\\b)[^.]*(high blood \\(?pressure|blood pressure is (too )?high|hypertension)|(high blood \\(?pressure|blood pressure is (too )?high|hypertension)[^.]*(\\b(not|no|without|doubts?|denies)\\b|n't\\b)",
+      "opposite_needs": "(high blood \\(?pressure|blood pressure is (too )?high|hypertension)"
+    },
+    "pain-front-of-chest": {
+      "must": [
+        "chest",
+        "pain|ache|hurt|burning|tight|pressure|discomfort"
+      ],
+      "opposite": [
+        "(\\b(no|not|denies|without)|n't)\\b[^.]{0,30}(chest )?pain"
+      ],
+      "wrong": [
+        "back pain",
+        "in (the|their|my) (back|stomach|abdomen|shoulder|throat|knee)"
+      ]
+    },
+    "fever-yesterday": {
+      "must": [
+        "fever|temperature",
+        "yesterday"
+      ],
+      "opposite": [
+        "(\\b(no|not|denies|without)|n't)\\b[^.]{0,30}(fever|temperature)"
+      ]
+    },
+    "sharp-chest-pain": {
+      "must": [
+        "chest",
+        "pain|ache|hurt|burning|tight|pressure|discomfort"
+      ],
+      "opposite": [
+        "(\\b(no|not|denies|without)|n't)\\b[^.]{0,30}(chest )?pain"
+      ],
+      "wrong": [
+        "back pain",
+        "in (the|their|my) (back|stomach|abdomen|shoulder|throat|knee)"
+      ]
+    },
+    "headache-and-fever": {
+      "must": [
+        "headache|head ?ache|head (pain|hurts)|pain in (the|their|my) head",
+        "fever|temperature"
+      ],
+      "opposite": [
+        "(\\b(no|not|denies|without)|n't)\\b[^.]{0,30}(headache|fever)"
+      ]
+    },
+    "pain-in-chest": {
+      "must": [
+        "chest",
+        "pain|ache|hurt|burning|tight|pressure|discomfort"
+      ],
+      "opposite": [
+        "(\\b(no|not|denies|without)|n't)\\b[^.]{0,30}(chest )?pain"
+      ],
+      "wrong": [
+        "back pain",
+        "in (the|their|my) (back|stomach|abdomen|shoulder|throat|knee)"
+      ]
+    },
+    "sister": {
+      "must": [
+        "sister",
+        "symptom|signs"
+      ],
+      "opposite": [
+        "sister[^.]{0,30}(\\b(no|not|without)|n't)\\b[^.]{0,30}symptom"
+      ]
+    },
+    "occasional-chest-pain": {
+      "must": [
+        "chest",
+        "pain|ache|hurt|burning|tight|pressure|discomfort",
+        "occasion|sometimes|at times|now and then|from time to time|intermittent|once in a while"
+      ],
+      "opposite": [
+        "(\\b(no|not|denies|without)|n't)\\b[^.]{0,30}(chest )?pain"
+      ],
+      "wrong": [
+        "back pain",
+        "in (the|their|my) (back|stomach|abdomen|shoulder|throat|knee)"
+      ]
+    }
+  }
+}
