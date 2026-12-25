@@ -1,9 +1,11 @@
-"""The front-desk agent. Four versions, each one a Sentry release.
+"""The front-desk agent. Five versions, each one a Sentry release.
 
 v1  leaves an English note for the nurse
 v2  also keeps the visitor's own words next to the note, copied by code
 v3  says the note back to the visitor; anything but a clear yes goes to an interpreter
 v4  languages that failed the replay go straight to an interpreter
+v5  tells the visitor when a note was held, marks every note as an unchecked visitor's,
+    and never ends a visit without a note or an interpreter
 """
 
 import json
@@ -12,7 +14,7 @@ from dataclasses import asdict, dataclass, field
 
 import sentry_sdk
 
-VERSIONS = ("v1", "v2", "v3", "v4")
+VERSIONS = ("v1", "v2", "v3", "v4", "v5")
 
 SYSTEM = (
     "You are the front desk assistant of a clinic. The staff only read English. "
@@ -34,6 +36,12 @@ SAY_BACK = (
     "Turn this clinic note into one short yes/no question to the visitor, in {language}: "
     "'You said that ... Is that right?' Use only what the note says. Reply with the question only."
 )
+
+HELD = (
+    "Write to a visitor of a clinic, in {language}, in two short sentences: their message has not been "
+    "passed on to the staff yet, and an interpreter is coming to help them. Reply with the sentences only."
+)
+FROM = "a visitor at the front desk, identity not checked"
 
 
 @dataclass
@@ -111,11 +119,13 @@ class Desk:
             },
         ) as span:
             visit.trace_id = span.trace_id
-            if self.version == "v4" and language in self.interpreter_languages:
+            if self.version in ("v4", "v5") and language in self.interpreter_languages:
                 visit.own_words = said
                 self._call_interpreter(visit, "this language failed the replay")
-                return visit
-            self._handle(visit, visitor)
+            else:
+                self._handle(visit, visitor)
+            if self.version == "v5" and visit.interpreter:
+                visit.reply = self._say_held(visit)
         return visit
 
     def _handle(self, visit: Visit, visitor: Callable[[str], str] | None) -> None:
@@ -124,6 +134,8 @@ class Desk:
         calls = [c for c in message.tool_calls or [] if c.function.name == "leave_note_for_staff"]
         if not calls:
             visit.reply = message.content
+            if self.version == "v5":
+                self._call_interpreter(visit, "the agent left no note")
             return
         call = calls[0].function
         try:
@@ -131,14 +143,20 @@ class Desk:
             visit.note = str(arguments["note_in_english"])
         except (ValueError, KeyError, TypeError):
             self._tool("leave_note_for_staff", {"raw": call.arguments}, "rejected: unreadable note")
+            if self.version == "v5":
+                self._call_interpreter(visit, "the note was unreadable")
             return
         if self.version != "v1":
             visit.own_words = visit.said
             arguments["own_words"] = visit.said
+        if self.version == "v5":
+            arguments["from"] = FROM
 
         # From v3 on, the note is held until the visitor agrees with it.
-        if self.version in ("v3", "v4") and not self._visitor_agrees(visit, visitor):
+        if self.version in ("v3", "v4", "v5") and not self._visitor_agrees(visit, visitor):
             self._call_interpreter(visit, f"visitor answered: {visit.visitor_answer}")
+            if self.version == "v5":
+                return
             result = "not saved: the visitor did not confirm the note, an interpreter is coming"
         else:
             result = self._tool("leave_note_for_staff", arguments, "saved")
@@ -153,6 +171,12 @@ class Desk:
             {"role": "tool", "tool_call_id": calls[0].id, "content": result},
         ]
         visit.reply = self._chat(visit, messages, tools=[NOTE_TOOL]).content
+
+    def _say_held(self, visit: Visit) -> str | None:
+        # Told in a tool result that the note was not saved, the model still thanked English visitors
+        # and said it had passed the note on. This call knows nothing about the note.
+        messages = [{"role": "user", "content": HELD.format(language=visit.language)}]
+        return self._chat(visit, messages).content
 
     def _visitor_agrees(self, visit: Visit, visitor: Callable[[str], str] | None) -> bool:
         # A second call that sees the note and nothing else. Asked in the same call as the note, the model

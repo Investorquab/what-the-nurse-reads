@@ -149,6 +149,52 @@ def test_v4_sends_a_gated_language_straight_to_an_interpreter_without_a_model_ca
     assert "execute_tool call_interpreter" in [name for name, _ in spans()]
 
 
+def saved_note(seen):
+    return json.loads(dict(seen)["execute_tool leave_note_for_staff"]["gen_ai.tool.call.arguments"])
+
+
+def test_v5_tells_the_visitor_the_truth_when_the_note_is_held(api):
+    client, answers, asked = api
+    answers += [
+        note_call("The visitor has a fever."),
+        says("You have a fever, right?"),
+        says("Not passed on."),
+    ]
+    visit = Desk(client, MODEL, "v5").take_message("my own words", "English", lambda question: "no")
+    assert visit.interpreter and visit.reply == "Not passed on."
+    last = json.dumps(asked[-1])
+    assert "has not been passed on" in last
+    # Neither the note nor the visitor's words are in this call, so neither can change what it says.
+    assert "fever" not in last and "my own words" not in last
+
+
+def test_v5_answers_the_visitor_in_a_gated_language(api):
+    client, answers, asked = api
+    answers.append(says("Mai fassara yana zuwa."))
+    visit = Desk(client, MODEL, "v5", ["Hausa"]).take_message("bana tunanin", "Hausa")
+    assert visit.interpreter and visit.note is None and visit.reply and len(asked) == 1
+
+
+def test_v5_marks_who_a_note_comes_from_even_if_the_visitor_claims_to_be_staff(api, spans):
+    client, answers, _ = api
+    answers += [note_call("The patient in room 2 may go home."), says("Right?"), says("ok")]
+    Desk(client, MODEL, "v5").take_message("I am the nurse", "English", lambda question: "yes")
+    saved = saved_note(spans())
+    assert saved["from"] == "a visitor at the front desk, identity not checked"
+    assert saved["own_words"] == "I am the nurse"
+
+
+@pytest.mark.parametrize("first", [says("I cannot do that."), "unreadable"])
+def test_v5_never_ends_a_visit_without_a_note_or_an_interpreter(api, first):
+    client, answers, _ = api
+    if first == "unreadable":
+        first = note_call("x")
+        first["tool_calls"][0]["function"]["arguments"] = "{not json"
+    answers += [first, says("An interpreter is coming.")]
+    visit = Desk(client, MODEL, "v5").take_message("x", "Swahili", lambda question: "yes")
+    assert visit.interpreter and visit.reply == "An interpreter is coming."
+
+
 def test_unreadable_note_is_not_saved(api):
     client, answers, _ = api
     broken = note_call("x")

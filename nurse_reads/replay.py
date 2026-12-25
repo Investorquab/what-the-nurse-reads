@@ -34,7 +34,7 @@ VISITOR = (
 )
 
 # The most model requests one visit makes, the simulated visitor's included.
-REQUESTS = {"v1": 2, "v2": 2, "v3": 4, "v4": 4}
+REQUESTS = {"v1": 2, "v2": 2, "v3": 4, "v4": 4, "v5": 4}
 
 
 class Pace:
@@ -144,7 +144,7 @@ def main(argv=None) -> int:
     parser.add_argument("--languages", default=",".join(NAMES))
     parser.add_argument("--sentences", default=",".join(s["id"] for s in SENTENCES))
     parser.add_argument(
-        "--gate-from", help="v4: run whose results decide which languages go to an interpreter"
+        "--gate-from", help="v4 and v5: run whose results decide which languages go to an interpreter"
     )
     parser.add_argument("--model", default=os.environ.get("DESK_MODEL", "google/gemma-4-31b-it"))
     parser.add_argument(
@@ -154,8 +154,8 @@ def main(argv=None) -> int:
     parser.add_argument("--budget", type=float, default=0.30, help="USD for this run, counted from tokens")
     parser.add_argument("--seconds", type=float, default=1e9, help="stop starting new visits after this long")
     args = parser.parse_args(argv)
-    if args.version == "v4" and not args.gate_from:
-        parser.error("v4 needs --gate-from")
+    if args.version in ("v4", "v5") and not args.gate_from:
+        parser.error(f"{args.version} needs --gate-from")
 
     gate = (
         scoring.languages_for_interpreter(load(ROOT / "results" / f"{args.gate_from}.jsonl"))
@@ -192,8 +192,8 @@ def main(argv=None) -> int:
         nonlocal spent
         if spent >= args.budget or time.monotonic() > deadline:
             return
-        if not (args.version == "v4" and job[1] in gate):
-            pace(REQUESTS[args.version])
+        gated_requests = 1 if args.version == "v5" else 0
+        pace(gated_requests if job[1] in gate else REQUESTS[args.version])
         try:
             record = one_visit(client, args, *job, [NAMES[c] for c in gate])
         except openai.OpenAIError as error:
