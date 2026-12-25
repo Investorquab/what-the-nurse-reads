@@ -148,7 +148,7 @@ web/           the static page
 
 ## Limitations
 
-- **No native speaker checked anything.** I read the notes and judged the source sentences myself. Five source sentences look doubtful. They are listed in `data/source_doubts.json`, marked on the page and still counted.
+- **No native speaker checked anything.** The notes were scored by fixed word patterns. Five source sentences look doubtful. They are listed in `data/source_doubts.json`, marked on the page and still counted.
 - **The set is small.** Twelve sentences, and only one of them is a denial. The five tries mostly repeat each other, so count sentence and language pairs too: 17 of 132 went wrong at least once in version 1, 5 in version 3.
 - **The visitor is a model.** When the agent asks back, a second model answers. A real person might catch more, or fewer.
 - **Holding back has a cost.** Version 4 held 27 correct notes, and Tamil goes to an interpreter because of one doubtful sentence. In English, "I don't think I have high blood pressure" was held all 5 times, because the question dropped "I don't think".
