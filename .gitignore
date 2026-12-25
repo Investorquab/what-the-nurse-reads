@@ -14,3 +14,4 @@ node_modules/
 CLAUDE.local.md
 .claude/settings.local.json
 results/smoke-*
+web/data.preview.json
