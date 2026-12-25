@@ -1,6 +1,8 @@
 """Turns replay results into web/data.json.
 
-python -m nurse_reads.web v1=v1-a v2=v2-a v3=v3-a v4=v4-a
+python -m nurse_reads.web v1=v1-b v2=v2-b v3=v3-b v4=v4-b strong=v1-strong-b
+
+"strong" is version 1 again on the stronger model.
 """
 
 import json
@@ -12,13 +14,20 @@ from .replay import LANGUAGES, ROOT, SENTENCES, load
 FIELDS = ("repeat", "note", "own_words", "reply", "asked_back", "visitor_answer", "interpreter", "meaning")
 
 
+DOUBTS = json.loads((ROOT / "data" / "source_doubts.json").read_text(encoding="utf-8"))
+
+
+def reached_wrong(visit: dict) -> bool:
+    return not visit["interpreter"] and visit["meaning"] in (scoring.OPPOSITE, scoring.OTHER)
+
+
 def build(runs: dict[str, str]) -> dict:
     versions = {}
     for version, run in runs.items():
         visits = load(ROOT / "results" / f"{run}.jsonl")
         if not visits:
             raise SystemExit(f"no results for {run}")
-        if {v["version"] for v in visits} != {version}:
+        if {v["version"] for v in visits} != {"v1" if version == "strong" else version}:
             raise SystemExit(f"{run} is not a {version} run")
         versions[version] = {
             "run": run,
@@ -28,11 +37,13 @@ def build(runs: dict[str, str]) -> dict:
                 | {field: v[field] for field in FIELDS}
                 for v in sorted(visits, key=lambda v: (v["sentence"], v["language"], v["repeat"]))
             ],
+            "pairs": len({(v["sentence"], v["language"]) for v in visits}),
+            "pairs_wrong": len({(v["sentence"], v["language"]) for v in visits if reached_wrong(v)}),
             "by_language": {language: dict(c) for language, c in scoring.by_language(visits).items()},
             "cost_per_visit": sum(v["cost"] for v in visits) / len(visits),
             "seconds_median": sorted(v["seconds"] for v in visits)[len(visits) // 2],
         }
-    return {"languages": LANGUAGES, "sentences": SENTENCES, "versions": versions}
+    return {"languages": LANGUAGES, "sentences": SENTENCES, "doubts": DOUBTS, "versions": versions}
 
 
 if __name__ == "__main__":

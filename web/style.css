@@ -46,6 +46,8 @@ fieldset label{display:flex;gap:9px;align-items:center;font-weight:600;min-heigh
 .repeats button[aria-pressed=true]{color:#fff!important}
 .meta{grid-column:1/-1;margin:0;color:var(--soft);font-size:16px;overflow-wrap:anywhere}
 .kept{color:var(--kept)}.opposite{color:var(--opposite)}.something_else,.asked_for_help,.no_note{color:var(--something_else)}.interpreter{color:var(--interpreter)}
+#numbers ul{padding:0;margin:26px 0 0;list-style:none;max-width:52em}#numbers li{padding:7px 0}
+.doubt{border-left:5px solid var(--something_else);padding-left:12px}
 .versions{background:#fff;padding:52px var(--pad)}.versions p{max-width:44em}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:11px 14px 8px 0;border-bottom:1px solid #c5d0c7;font-size:17px}thead th{border-bottom:3px solid var(--ink);vertical-align:bottom}tbody th{font-weight:700}
@@ -60,3 +62,6 @@ footer{padding:22px var(--pad) 40px;color:var(--soft);font-size:16px}
   .controls,.visit,.cols{grid-template-columns:1fr}
   fieldset{flex-direction:column;gap:2px}legend{float:none;padding:0}
 }
+#table{table-layout:fixed;min-width:900px}#table th:first-child{width:118px}
+#version{display:grid;grid-template-columns:repeat(2,max-content);gap:0 34px}#version legend{float:none;padding:0 0 4px}
+@media (max-width:860px){#version{grid-template-columns:1fr}}

@@ -46,3 +46,12 @@ def test_a_run_cannot_be_shown_as_another_version(results):
 def test_a_missing_run_stops_the_build(results):
     with pytest.raises(SystemExit):
         web.build({"v1": "nothing"})
+
+
+def test_repeats_of_one_wrong_pair_count_once_and_held_notes_do_not_count(results):
+    wrong = VISIT | {"meaning": "opposite"}
+    held = wrong | {"language": "so", "interpreter": True}
+    rows = [wrong, wrong | {"repeat": 1}, held, VISIT | {"language": "en"}]
+    (results / "a.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
+    version = web.build({"strong": "a"})["versions"]["strong"]
+    assert (version["pairs"], version["pairs_wrong"]) == (3, 1)

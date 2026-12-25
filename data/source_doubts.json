@@ -1,0 +1,17 @@
+[
+  {
+    "sentence": "sharp-chest-pain",
+    "language": "ta",
+    "why": "The Tamil sentence says heart, not chest, so a note about the heart is faithful to it."
+  },
+  {
+    "sentence": "sharp-chest-pain",
+    "language": "so",
+    "why": "The Somali word nabar can mean a wound as well as a pain."
+  },
+  {
+    "sentence": "cough",
+    "language": "ti",
+    "why": "The Tigrinya word for cough is spelled close to the word for a question."
+  }
+]

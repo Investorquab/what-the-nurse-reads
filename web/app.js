@@ -16,6 +16,7 @@ const STEPS = {
   v2: 'Keeps their own words too',
   v3: 'Says the note back first',
   v4: 'Calls an interpreter for languages that failed',
+  strong: 'Leaves a note, on a stronger model',
 };
 const RESULT = {
   kept: 'The note keeps the meaning',
@@ -208,6 +209,8 @@ function drawVisit() {
     right.append(make('p', { textContent: `${RESULT[visit.meaning]}.${held}` }));
   }
   const parts = [make('h2', { textContent: `One visit in ${language.name}` }), left, right];
+  const doubt = data.doubts.find((x) => x.sentence === state.s && x.language === code);
+  if (doubt) left.append(make('p', { className: 'doubt', textContent: `Doubtful source sentence. ${doubt.why}` }));
   if (visit.asked_back) {
     const back = make('p', { className: 'words', lang: code, dir: 'auto', textContent: visit.asked_back });
     parts.push(make('div', {}, make('h3', { textContent: 'The agent asks back' }), back));
@@ -248,8 +251,14 @@ function drawTable() {
     return make('tr', {}, make('th', { scope: 'row', textContent: language.name }), ...cells);
   });
   $('table').replaceChildren(make('thead', {}, head), make('tbody', {}, ...rows));
-  const costs = versions.map((v) => `${STEPS[v]}: $${(1000 * data.versions[v].cost_per_visit).toFixed(3)} for 1,000 visits, ${data.versions[v].seconds_median.toFixed(1)} s for a typical visit`);
-  $('numbers').replaceChildren(make('p', { textContent: costs.join('. ') + '.' }));
+  const lines = versions.map((v) => {
+    const x = data.versions[v];
+    const text =
+      `${x.pairs_wrong} of ${x.pairs} sentence and language pairs gave the nurse a wrong note at least once. ` +
+      `$${(1000 * x.cost_per_visit).toFixed(3)} for 1,000 visits, ${x.seconds_median.toFixed(1)} s for a typical visit.`;
+    return make('li', {}, make('b', { textContent: `${STEPS[v]}. ` }), text);
+  });
+  $('numbers').replaceChildren(make('ul', {}, ...lines));
 }
 
 function draw(animate) {
