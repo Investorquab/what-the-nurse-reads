@@ -1,0 +1,16 @@
+private/
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+*.pem
+*.key
+*.sqlite
+CLAUDE.local.md
+.claude/settings.local.json
+results/smoke-*

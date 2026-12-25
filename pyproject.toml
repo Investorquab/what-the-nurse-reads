@@ -1,0 +1,21 @@
+[project]
+name = "what-the-nurse-reads"
+version = "0.1.0"
+description = "Replays the same patient sentences through a clinic front-desk agent in 11 languages and traces what the nurse would read."
+requires-python = ">=3.11"
+dependencies = ["openai>=3.76", "sentry-sdk>=3.1,<4"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.setuptools]
+packages = ["nurse_reads"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
