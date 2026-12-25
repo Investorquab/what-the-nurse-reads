@@ -87,7 +87,7 @@ def one_visit(client, args, sentence, language, repeat, interpreter_languages, p
     visitor = simulated_visitor(client, args.visitor_model, sentence, language, visitor_use, pace)
     started = time.monotonic()
     with sentry_sdk.isolation_scope(), sentry_sdk.new_scope() as scope:
-        sentry_sdk.get_isolation_scope().generate_propagation_context()
+        sentry_sdk.traces.new_trace()
         scope.set_attribute("gen_ai.conversation.id", f"{args.run}-{sentence['id']}-{language}-{repeat}")
         scope.set_attribute("visitor.language", NAMES[language])
         scope.set_attribute("sentence.id", sentence["id"])

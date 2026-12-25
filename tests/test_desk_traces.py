@@ -2,6 +2,7 @@
 
 import json
 import threading
+import types
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import openai
@@ -9,7 +10,7 @@ import pytest
 import sentry_sdk
 from sentry_sdk.transport import Transport
 
-from nurse_reads import tracing
+from nurse_reads import replay, tracing
 from nurse_reads.desk import Desk
 
 MODEL = "google/gemma-4-31b-it"
@@ -80,8 +81,10 @@ def spans(monkeypatch):
     monkeypatch.setenv("SENTRY_DSN", "https://key@o1.ingest.sentry.io/1")
     tracing.start("nurse-reads@test", transport=Capture)
 
-    def read():
+    def read(raw=False):
         sentry_sdk.flush()
+        if raw:
+            return [(s["name"], s) for s in sent]
         return [(s["name"], {k: v["value"] for k, v in s["attributes"].items()}) for s in sent]
 
     return read
@@ -151,3 +154,16 @@ def test_unreadable_note_is_not_saved(api):
     broken["tool_calls"][0]["function"]["arguments"] = "{not json"
     answers.append(broken)
     assert Desk(client, MODEL, "v1").take_message("x", "Swahili").note is None
+
+
+def test_every_visit_is_its_own_trace_and_holds_its_verdict(api, spans):
+    client, answers, _ = api
+    answers += [note_call("Coughing."), says("ok"), note_call("Coughing."), says("ok")]
+    args = types.SimpleNamespace(model=MODEL, visitor_model=MODEL, version="v1", run="test")
+    cough = next(s for s in replay.SENTENCES if s["id"] == "cough")
+    visits = [replay.one_visit(client, args, cough, "sw", n, [], lambda: None) for n in (0, 1)]
+    sentry_sdk.flush()
+    traces = [visit["trace_id"] for visit in visits]
+    assert len(set(traces)) == 2
+    checks = [span["trace_id"] for name, span in spans(raw=True) if name == "check note"]
+    assert checks == traces
