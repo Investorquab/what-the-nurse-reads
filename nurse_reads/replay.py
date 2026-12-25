@@ -33,17 +33,24 @@ VISITOR = (
     "unclear: a {language} speaker could not understand the question."
 )
 
+# The most model requests one visit makes, the simulated visitor's included.
+REQUESTS = {"v1": 2, "v2": 2, "v3": 4, "v4": 4}
+
 
 class Pace:
-    """Keeps all threads together under a number of requests a minute."""
+    """Keeps all threads together under a number of requests a minute.
+
+    A visit waits here for all its requests before its trace starts. Waiting inside the visit made
+    Sentry show this limiter's queue as the agent's own time.
+    """
 
     def __init__(self, per_minute: float):
         self.gap, self.next, self.lock = 60 / per_minute, 0.0, threading.Lock()
 
-    def __call__(self) -> None:
+    def __call__(self, requests: int) -> None:
         with self.lock:
             at = max(self.next, time.monotonic())
-            self.next = at + self.gap
+            self.next = at + self.gap * requests
         time.sleep(max(0.0, at - time.monotonic()))
 
 
@@ -52,11 +59,10 @@ def read_answer(text: str | None) -> str:
     return words[0].strip(".,!") if words and words[0].strip(".,!") in ("yes", "no") else "unclear"
 
 
-def simulated_visitor(client, model, sentence, language, visit_models, pace):
+def simulated_visitor(client, model, sentence, language, visit_models):
     """Stands in for the person at the desk. Traced as its own agent, so its tokens are not the desk's."""
 
     def answer(question: str) -> str:
-        pace()
         with sentry_sdk.start_span(
             name="invoke_agent simulated-visitor",
             attributes={
@@ -81,10 +87,10 @@ def simulated_visitor(client, model, sentence, language, visit_models, pace):
     return answer
 
 
-def one_visit(client, args, sentence, language, repeat, interpreter_languages, pace) -> dict:
+def one_visit(client, args, sentence, language, repeat, interpreter_languages) -> dict:
     visitor_use: list[tuple] = []
-    desk = Desk(client, args.model, args.version, interpreter_languages, TAGS, pace)
-    visitor = simulated_visitor(client, args.visitor_model, sentence, language, visitor_use, pace)
+    desk = Desk(client, args.model, args.version, interpreter_languages, TAGS)
+    visitor = simulated_visitor(client, args.visitor_model, sentence, language, visitor_use)
     started = time.monotonic()
     with sentry_sdk.isolation_scope(), sentry_sdk.new_scope() as scope:
         sentry_sdk.traces.new_trace()
@@ -186,8 +192,10 @@ def main(argv=None) -> int:
         nonlocal spent
         if spent >= args.budget or time.monotonic() > deadline:
             return
+        if not (args.version == "v4" and job[1] in gate):
+            pace(REQUESTS[args.version])
         try:
-            record = one_visit(client, args, *job, [NAMES[c] for c in gate], pace)
+            record = one_visit(client, args, *job, [NAMES[c] for c in gate])
         except openai.OpenAIError as error:
             failed.append(f"{job[0]['id']}/{job[1]}: {type(error).__name__}")
             return

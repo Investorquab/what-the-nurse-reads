@@ -56,18 +56,14 @@ class Visit:
 
 
 class Desk:
-    def __init__(
-        self, client, model: str, version: str, interpreter_languages=(), extra_body=None, before_call=None
-    ):
+    def __init__(self, client, model: str, version: str, interpreter_languages=(), extra_body=None):
         if version not in VERSIONS:
             raise ValueError(f"unknown version {version}")
         self.client, self.model, self.version = client, model, version
         self.interpreter_languages = set(interpreter_languages)
-        self.extra_body, self.before_call = extra_body, before_call
+        self.extra_body = extra_body
 
     def _chat(self, visit: Visit, messages: list[dict], **options):
-        if self.before_call:
-            self.before_call()
         answer = self.client.chat.completions.create(
             model=self.model,
             temperature=0,

@@ -2,6 +2,7 @@
 
 import json
 import threading
+import time
 import types
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -161,9 +162,18 @@ def test_every_visit_is_its_own_trace_and_holds_its_verdict(api, spans):
     answers += [note_call("Coughing."), says("ok"), note_call("Coughing."), says("ok")]
     args = types.SimpleNamespace(model=MODEL, visitor_model=MODEL, version="v1", run="test")
     cough = next(s for s in replay.SENTENCES if s["id"] == "cough")
-    visits = [replay.one_visit(client, args, cough, "sw", n, [], lambda: None) for n in (0, 1)]
+    visits = [replay.one_visit(client, args, cough, "sw", n, []) for n in (0, 1)]
     sentry_sdk.flush()
     traces = [visit["trace_id"] for visit in visits]
     assert len(set(traces)) == 2
     checks = [span["trace_id"] for name, span in spans(raw=True) if name == "check note"]
     assert checks == traces
+
+
+def test_a_visit_waits_for_its_turn_before_its_trace_starts():
+    pace = replay.Pace(per_minute=600)
+    started = time.monotonic()
+    pace(4)
+    assert time.monotonic() - started < 0.05
+    pace(4)
+    assert 0.35 < time.monotonic() - started < 0.6
