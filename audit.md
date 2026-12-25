@@ -43,7 +43,7 @@ Two mistakes in the tracing were found before this audit: visits shared one trac
 - The replies in version 5 were read by me and not by native speakers.
 - Version 5 was checked with one try per sentence and language. The published before-and-after numbers cover versions 1 to 4.
 - Prompts and notes are sent to Sentry in full. That is on purpose here, with public sentences and no real patients.
-- Not tested: a hosted copy of the page (there is none yet), the model provider, and Sentry itself.
+- The [hosted page](https://what-the-nurse-reads.vercel.app/) was checked for exposed files (`.env`, `.git`, private folders): none are served, and the page loads nothing from other hosts. Vercel, the model provider and Sentry themselves were not tested.
 
 ## Run the tests again
 

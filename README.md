@@ -4,6 +4,8 @@
 
 The agent answers politely every time, so nothing looks wrong to the visitor. The mistake sits inside a tool call, and Sentry Agent Tracing is where it shows. Built for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02) on DEV.
 
+**Try it:** [what-the-nurse-reads.vercel.app](https://what-the-nurse-reads.vercel.app/). Pick a sentence, a language and a version, and read the note. No login.
+
 ![Floor lines run from eleven languages to four doors. Hausa and Somali end at the red door, "The opposite".](docs/screenshots/before.png)
 
 | | |
@@ -12,7 +14,7 @@ The agent answers politely every time, so nothing looks wrong to the visitor. Th
 | Wrong notes that reached the nurse | 70 in version 1, 0 in version 4 |
 | Price of that zero | 223 of 660 visits go to an interpreter |
 | Traces | every visit is one Sentry trace with its model calls, tool calls, tokens and cost |
-| Stack | Python, `sentry-sdk` 3, any OpenAI-compatible model endpoint, one static page |
+| Stack | Python, `sentry-sdk` 3, any OpenAI-compatible model endpoint, one static page, hosted on Vercel |
 | Checks | 39 tests, run by `./check.sh`, and an [internal audit](audit.md) with 4 findings, all fixed |
 
 **Contents:** [Why this exists](#why-this-exists) · [What happened](#what-happened) · [How it works](#how-it-works) · [What Sentry records](#what-sentry-records) · [What the traces showed](#what-the-traces-showed) · [How notes are scored](#how-notes-are-scored) · [Run it](#run-it) · [Layout](#layout) · [Limitations](#limitations) · [References](#references) · [Credits and licence](#credits-and-licence)
@@ -114,7 +116,7 @@ Run the checks. They use a local stand-in for the model and send nothing out:
 ./check.sh
 ```
 
-Open the page with the published results at <http://localhost:8000>:
+The [live page](https://what-the-nurse-reads.vercel.app/) is the `web/` folder, published from `main` with no build step. To open it on your own machine at <http://localhost:8000>:
 
 ```bash
 python -m http.server -d web 8000
