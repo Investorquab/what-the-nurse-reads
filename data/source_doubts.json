@@ -13,5 +13,15 @@
     "sentence": "cough",
     "language": "ti",
     "why": "The Tigrinya word for cough is spelled close to the word for a question."
+  },
+  {
+    "sentence": "bad-chest-pain",
+    "language": "so",
+    "why": "The Somali sentence says ribs, not chest. A note about ribs is faithful to it, one about a fever or a thigh is not."
+  },
+  {
+    "sentence": "occasional-chest-pain",
+    "language": "so",
+    "why": "The Somali sentence says ribs, not chest. A note about ribs is faithful to it, one about a fever or a thigh is not."
   }
 ]

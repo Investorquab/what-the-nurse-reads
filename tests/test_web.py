@@ -27,6 +27,7 @@ VISIT = {
 @pytest.fixture
 def results(tmp_path, monkeypatch):
     (tmp_path / "results").mkdir()
+    (tmp_path / "results" / "sentry_totals.json").write_text('{"a": {"model_seconds": 6.0}}')
     monkeypatch.setattr(web, "ROOT", tmp_path)
     return tmp_path / "results"
 
@@ -35,6 +36,7 @@ def test_page_data_comes_from_the_run(results):
     (results / "a.jsonl").write_text(json.dumps(VISIT) + "\n")
     version = web.build({"v1": "a"})["versions"]["v1"]
     assert version["by_language"] == {"sw": {"kept": 1}} and version["visits"][0]["note"] == "Coughing."
+    assert version["desk_seconds"] == 6.0
 
 
 def test_a_run_cannot_be_shown_as_another_version(results):

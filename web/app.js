@@ -182,7 +182,7 @@ function placeLanguages(plan) {
 function drawCount() {
   const visits = visitsNow();
   const n = (door) => visits.filter((x) => doorOf(x) === door).length;
-  const parts = [`${visits.length} visits`, `${n('opposite')} notes said the opposite`, `${n('something_else')} said something else`];
+  const parts = [`${visits.length} visits`, `${n('opposite')} ${n('opposite') === 1 ? 'note' : 'notes'} said the opposite`, `${n('something_else')} said something else`];
   if (n('interpreter')) parts.push(`${n('interpreter')} went to an interpreter`);
   $('count').textContent = parts.join(', ');
 }
@@ -253,9 +253,10 @@ function drawTable() {
   $('table').replaceChildren(make('thead', {}, head), make('tbody', {}, ...rows));
   const lines = versions.map((v) => {
     const x = data.versions[v];
+    const sent = x.visits.filter((visit) => visit.interpreter).length;
     const text =
-      `${x.pairs_wrong} of ${x.pairs} sentence and language pairs gave the nurse a wrong note at least once. ` +
-      `$${(1000 * x.cost_per_visit).toFixed(3)} for 1,000 visits, ${x.seconds_median.toFixed(1)} s for a typical visit.`;
+      `${x.pairs_wrong} of ${x.pairs} sentence and language pairs gave the nurse a wrong note at least once. ${sent ? `${sent} of ${x.visits.length} visits went to an interpreter. ` : ''}` +
+      `$${(1000 * x.cost_per_visit).toFixed(3)} for 1,000 visits, ${x.desk_seconds.toFixed(1)} s of model time per visit.`;
     return make('li', {}, make('b', { textContent: `${STEPS[v]}. ` }), text);
   });
   $('numbers').replaceChildren(make('ul', {}, ...lines));

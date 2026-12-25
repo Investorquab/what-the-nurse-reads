@@ -2,7 +2,8 @@
 
 python -m nurse_reads.web v1=v1-b v2=v2-b v3=v3-b v4=v4-b strong=v1-strong-b
 
-"strong" is version 1 again on the stronger model.
+"strong" is version 1 again on the stronger model. The desk's own model time comes from the spans in
+Sentry (results/sentry_totals.json), because a visit's clock also runs while the visitor answers.
 """
 
 import json
@@ -22,6 +23,7 @@ def reached_wrong(visit: dict) -> bool:
 
 
 def build(runs: dict[str, str]) -> dict:
+    totals = json.loads((ROOT / "results" / "sentry_totals.json").read_text(encoding="utf-8"))
     versions = {}
     for version, run in runs.items():
         visits = load(ROOT / "results" / f"{run}.jsonl")
@@ -41,7 +43,7 @@ def build(runs: dict[str, str]) -> dict:
             "pairs_wrong": len({(v["sentence"], v["language"]) for v in visits if reached_wrong(v)}),
             "by_language": {language: dict(c) for language, c in scoring.by_language(visits).items()},
             "cost_per_visit": sum(v["cost"] for v in visits) / len(visits),
-            "seconds_median": sorted(v["seconds"] for v in visits)[len(visits) // 2],
+            "desk_seconds": totals[run]["model_seconds"] / len(visits),
         }
     return {"languages": LANGUAGES, "sentences": SENTENCES, "doubts": DOUBTS, "versions": versions}
 
